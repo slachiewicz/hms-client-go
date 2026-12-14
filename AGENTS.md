@@ -23,8 +23,8 @@ A change to behaviour lands in three places at once: the code, SPEC.md, and CHAN
 These hold regardless of which task you are on. Breaking one is a defect even when the tests pass:
 
 1. **Pure Go / Zero Cgo**: No Cgo dependencies. Never introduce JVM, Hadoop XML, or native C Kerberos/GSSAPI requirements. Kerberos is in scope and shipped through the pure-Go `gokrb5` (SPEC §1.1, §3.1); a C or system-library binding for it is still forbidden.
-2. **Hive 2/3/4 Interoperability**: Code generated from the Hive 4 IDL MUST keep working against Hive 2.x and 3.x servers. Follow SPEC §2.3: fallbacks are keyed on `TApplicationException(UNKNOWN_METHOD)`, cached per connection, and `catName` is never written on the wire to a server without catalog support. Check SPEC §2.1 before assuming an RPC exists on a given version.
-3. **Context Safety**: Every network I/O call MUST respect `context.Context` cancellation and deadlines on the underlying socket or HTTP transport. Binding happens in the `thrift.TClient` wrapper (PLAN §3.2), never by ignoring the context.
+2. **Hive 2/3/4 Interoperability**: Code generated from the Hive 4 IDL must keep working against Hive 2.x and 3.x servers. Follow SPEC §2.3: fallbacks are keyed on `TApplicationException(UNKNOWN_METHOD)`, cached per connection, and `catName` is never written on the wire to a server without catalog support. Check SPEC §2.1 before assuming an RPC exists on a given version.
+3. **Context Safety**: Every network I/O call must respect `context.Context` cancellation and deadlines on the underlying socket or HTTP transport. Binding happens in the `thrift.TClient` wrapper (PLAN §3.2), never by ignoring the context.
 4. **Clean Abstractions**: No generated Thrift type appears in an exported identifier of package `hms`. Conversion lives in `convert.go`.
 5. **Small Binaries**: Never store the generated `ThriftHiveMetastoreClient` (or a struct holding it) in a field whose type is reachable from an interface. Bind the methods you use into `func` fields. See PLAN §1 goal 6 for the measurement.
 6. **Retry classification**: every RPC goes through `Client.read` (idempotent, retried across endpoints on `ErrUnavailable`) or `Client.call` (not retried once started). Which one is decided by SPEC §4.2 point 3, not by the RPC's name; a new method updates that list.
@@ -65,7 +65,5 @@ Integration tests build with `-tags integration` and need Docker (`make test-doc
 
 ## Persistent Memory (ICM)
 
-Agents working on this repository MUST invoke `icm store`:
-1. When resolving a difficult bug or test failure (`-t errors-resolved`).
-2. When making an architectural or format design decision (`-t decisions-hms-client-go`).
-3. When completing a milestone or significant task (`-t context-hms-client-go`).
+Store with `icm store` when resolving a difficult bug or test failure (`-t errors-resolved`)
+or making an architectural or format design decision (`-t decisions-hms-client-go`).
