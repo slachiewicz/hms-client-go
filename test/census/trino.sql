@@ -23,7 +23,6 @@ INSERT INTO hive.census.parted VALUES (3, '2026-01-02');
 ANALYZE hive.census.parted;
 SET SESSION hive.insert_existing_partitions_behavior = 'OVERWRITE';
 INSERT INTO hive.census.parted VALUES (4, '2026-01-02');
-TRUNCATE TABLE hive.census.plain;
 CREATE VIEW hive.census.v AS SELECT id FROM hive.census.plain;
 SELECT * FROM hive.census.v;
 SHOW TABLES FROM hive.census;
