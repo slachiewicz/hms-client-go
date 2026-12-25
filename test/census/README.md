@@ -12,7 +12,7 @@ The statements each engine runs are in this directory: `spark.sql`,
 
 ## Results
 
-Recorded 2026-10-11, run 38143741025, against `apache/hive:3.1.3` and
+Recorded 2026-12-25, run 51810753236, against `apache/hive:3.1.3` and
 `apache/hive:4.2.1` (column suffix `/ 3` and `/ 4`):
 
 - Spark 3.5.9 and 4.2.0. Against Hive 3.1.3, Spark's built-in Hive 2.3 client.
@@ -32,60 +32,70 @@ implements the call.
 
 | RPC | spark-3.5 / 3 | spark-3.5 / 4 | spark-4.2 / 3 | spark-4.2 / 4 | trino / 3 | trino / 4 | flink / 3 | flink / 4 | hmstest |
 |---|---|---|---|---|---|---|---|---|---|
-| `add_partition_with_environment_context` |  |  |  |  |  |  | 2 | 2 | no |
+| `add_partition_with_environment_context` |  |  |  |  |  |  | 3 | 3 | no |
 | `add_partitions` |  |  |  |  | 1 | 1 |  |  | no |
-| `add_partitions_req` | 3 | 3 | 3 | 3 |  |  |  |  | yes |
-| `alter_table_req` |  |  |  | 6 |  |  |  |  | no |
-| `alter_table_with_environment_context` | 6 | 6 | 6 |  | 7 | 7 | 3 | 3 | no |
+| `add_partitions_req` | 4 | 4 | 4 | 4 |  |  |  |  | yes |
+| `alter_database` | 1 | 1 | 1 |  |  |  | 1 | 1 | yes |
+| `alter_database_req` |  |  |  | 1 |  |  |  |  | no |
+| `alter_partition` |  |  |  |  | 3 | 3 |  |  | no |
+| `alter_partition_with_environment_context` |  |  |  |  |  |  | 2 | 2 | no |
+| `alter_partitions` |  |  | 2 |  |  |  |  |  | yes |
+| `alter_partitions_req` |  |  |  | 2 |  |  |  |  | yes |
+| `alter_partitions_with_environment_context` | 2 | 2 |  |  |  |  |  |  | no |
+| `alter_table_req` |  |  |  | 7 |  |  |  |  | no |
+| `alter_table_with_environment_context` | 8 | 7 | 8 |  | 7 | 7 | 4 | 4 | no |
 | `create_database` | 1 | 1 | 1 |  | 1 | 1 | 1 | 1 | yes |
 | `create_database_req` |  |  |  | 1 |  |  |  |  | no |
 | `create_function` | 1 | 1 | 1 | 1 |  |  | 1 | 1 | no |
 | `create_table` |  |  |  |  | 3 | 3 |  |  | yes |
-| `create_table_req` |  |  |  | 4 |  |  |  |  | no |
-| `create_table_with_environment_context` | 4 | 4 | 4 |  |  |  | 3 | 3 | no |
+| `create_table_req` |  |  |  | 5 |  |  |  |  | no |
+| `create_table_with_environment_context` | 5 | 5 | 5 |  |  |  | 3 | 3 | no |
 | `drop_database` | 1 | 1 | 1 |  | 1 | 1 | 1 | 1 | yes |
 | `drop_database_req` |  |  |  | 1 |  |  |  |  | no |
 | `drop_function` | 1 | 1 | 1 | 1 |  |  | 1 | 1 | no |
 | `drop_partition` |  |  |  |  | 1 | 1 |  |  | yes |
 | `drop_partition_req` |  |  |  | 1 |  |  |  |  | no |
-| `drop_partition_with_environment_context` | 1 | 1 | 1 |  |  |  |  |  | no |
+| `drop_partition_with_environment_context` | 1 | 1 | 1 |  |  |  | 1 | 1 | no |
 | `drop_table` |  |  |  |  | 3 | 3 |  |  | yes |
-| `drop_table_req` |  |  |  | 4 |  |  |  |  | no |
-| `drop_table_with_environment_context` | 4 | 4 | 4 |  |  |  | 3 | 3 | no |
+| `drop_table_req` |  |  |  | 5 |  |  |  |  | no |
+| `drop_table_with_environment_context` | 5 | 5 | 5 |  |  |  | 3 | 3 | no |
 | `fetch_partition_names_req` |  |  |  | 1 |  |  |  |  | no |
 | `get_all_databases` |  |  |  |  | 1 | 1 |  |  | yes |
 | `get_all_tables` | 1 | 1 | 1 | 1 |  |  | 4 | 4 | yes |
-| `get_database` | 121 | 119 | 81 |  | 5 | 5 | 42 | 42 | yes |
-| `get_database_req` |  |  |  | 79 |  |  |  |  | no |
+| `get_database` | 187 | 176 | 114 |  | 5 | 5 | 45 | 45 | yes |
+| `get_database_req` |  |  |  | 110 |  |  |  |  | no |
 | `get_databases` | 1 | 1 | 1 | 1 |  |  | 4 | 4 | yes |
 | `get_function` | 7 | 7 | 4 | 4 |  |  | 3 | 3 | no |
 | `get_functions` | 1 | 1 | 1 | 1 |  |  | 1 | 1 | no |
-| `get_not_null_constraints` |  |  |  |  |  |  | 18 | 18 | no |
+| `get_not_null_constraints` |  |  |  |  |  |  | 22 | 22 | no |
 | `get_part_specs_by_filter` |  |  |  |  |  |  | 1 | 1 | no |
-| `get_partition` |  |  |  |  | 4 | 4 | 6 | 6 | no |
-| `get_partition_names` | 1 | 1 | 1 |  | 2 | 2 | 1 | 1 | yes |
+| `get_partition` |  |  |  |  | 7 | 7 | 12 | 12 | no |
+| `get_partition_names` | 1 | 1 | 1 |  | 3 | 3 | 1 | 1 | yes |
 | `get_partition_names_ps` |  |  |  |  | 2 | 2 |  |  | yes |
-| `get_partition_names_ps_req` |  |  |  | 2 |  |  |  |  | yes |
-| `get_partitions_by_filter` | 1 | 1 | 1 |  |  |  |  |  | yes |
-| `get_partitions_by_filter_req` |  |  |  | 1 |  |  |  |  | no |
-| `get_partitions_by_names` |  |  |  |  | 1 | 1 | 2 | 2 | yes |
-| `get_partitions_ps_with_auth` | 2 | 2 | 2 |  |  |  |  |  | no |
-| `get_partitions_ps_with_auth_req` |  |  |  | 1 |  |  |  |  | no |
-| `get_partitions_statistics_req` |  |  |  |  |  |  | 1 | 1 | no |
-| `get_primary_keys` |  |  |  |  |  |  | 18 | 18 | no |
-| `get_table` | 167 |  | 108 |  |  |  |  |  | not in 4.2.1 IDL |
+| `get_partition_names_ps_req` |  |  |  | 8 |  |  |  |  | yes |
+| `get_partition_with_auth` | 3 | 3 | 3 | 3 |  |  |  |  | no |
+| `get_partitions_by_filter` | 2 | 2 | 2 |  |  |  |  |  | yes |
+| `get_partitions_by_filter_req` |  |  |  | 2 |  |  |  |  | no |
+| `get_partitions_by_names` |  |  |  |  | 5 | 5 | 2 | 2 | yes |
+| `get_partitions_ps_with_auth` | 9 | 8 | 9 |  |  |  |  |  | no |
+| `get_partitions_ps_with_auth_req` |  |  |  | 6 |  |  |  |  | no |
+| `get_partitions_statistics_req` |  |  |  |  | 4 | 4 | 1 | 1 | no |
+| `get_primary_keys` |  |  |  |  |  |  | 22 | 22 | no |
+| `get_table` | 288 |  | 191 |  |  |  |  |  | not in 4.2.1 IDL |
 | `get_table_meta` |  |  |  |  | 2 | 2 |  |  | no |
 | `get_table_objects_by_name_req` |  |  |  | 3 |  |  |  |  | yes |
-| `get_table_req` |  | 167 |  | 107 | 33 | 33 | 66 | 66 | yes |
+| `get_table_req` |  | 268 |  | 182 | 36 | 36 | 80 | 80 | yes |
 | `get_table_statistics_req` |  |  |  |  | 6 | 6 | 9 | 9 | yes |
 | `get_tables` | 2 | 2 | 2 |  |  |  |  |  | no |
 | `get_tables_by_type` |  | 1 |  | 1 |  |  | 1 | 1 | no |
-| `set_ugi` | 3 | 3 | 3 | 3 |  |  | 10 | 10 | yes |
-| `shutdown` | 1 | 1 | 1 | 2 |  |  | 10 | 10 | not in 4.2.1 IDL |
-| `update_partition_column_statistics` |  |  |  |  | 2 | 2 |  |  | no |
+| `rename_partition` | 1 | 1 | 1 |  |  |  |  |  | no |
+| `rename_partition_req` |  |  |  | 1 |  |  |  |  | no |
+| `set_ugi` | 3 | 3 | 3 | 3 |  |  | 16 | 16 | yes |
+| `shutdown` | 1 | 1 | 1 | 2 |  |  | 16 | 16 | not in 4.2.1 IDL |
+| `update_partition_column_statistics` |  |  |  |  | 5 | 5 |  |  | no |
 | `update_table_column_statistics` |  |  |  |  | 2 | 2 |  |  | no |
 
-52 distinct RPCs; `hmstest` implements 19 of them.
+62 distinct RPCs; `hmstest` implements 22 of them.
 
 Spark 4.2 on the Hive 4 client moves to the request-object API: every
 database, table and partition call becomes its `*_req` form
@@ -106,6 +116,14 @@ against both metastores.
   operation arrives as the plain form, the `*_with_environment_context`
   form, or the Hive 4 `*_req` form. A server that serves all three
   generations serves every client in the census.
+- **Partitions are updated in place.** Overwriting, renaming or relocating a
+  partition and writing its statistics arrive as `alter_partition`,
+  `alter_partitions`, `rename_partition` or one of their
+  `_with_environment_context` and `_req` forms; each client uses its own.
+- **`TRUNCATE` sent no `truncate_table`.** Spark truncated a table and a
+  partition on Hive 3.1.3 without it. Spark rejects the statement on Hive
+  4.2.1, where its managed tables have become external, and Trino's Hive
+  connector does not support it, so those legs skip it. Flink was not tried.
 - **`shutdown`** is the fb303 one-way call a Hive client sends when it
   closes. Accept it and do nothing.
 - **Engine-specific groups:** functions (`get_function`, `get_functions`,
@@ -119,30 +137,33 @@ Flink 2.x has no released Hive connector.
 [apache/flink-connector-hive#37](https://github.com/apache/flink-connector-hive/pull/37)
 (FLINK-35515) adds a Hive 4 shim. The `flink-hive4-pr37` job builds it at
 `b0ac9fdbbb` and runs `flink-hive4.sql` on Flink 2.0-preview1 against
-`apache/hive:4.2.1`. In run 38145920995 every statement succeeded, through
+`apache/hive:4.2.1`. In run 51810753236 every statement succeeded, through
 the Hive 4 `*_req` API:
 
 | RPC | calls |
 |---|---|
-| `get_table_req` | 57 |
-| `get_database_req` | 31 |
-| `get_not_null_constraints` | 16 |
-| `get_primary_keys` | 16 |
-| `set_ugi` | 10 |
-| `shutdown` | 10 |
+| `get_table_req` | 71 |
+| `get_database_req` | 34 |
+| `get_not_null_constraints` | 20 |
+| `get_primary_keys` | 20 |
+| `set_ugi` | 16 |
+| `shutdown` | 16 |
+| `get_partition` | 12 |
 | `get_table_statistics_req` | 7 |
-| `get_partition` | 6 |
-| `alter_table_req` | 3 |
+| `alter_table_req` | 4 |
+| `add_partition_with_environment_context` | 3 |
 | `create_table_req` | 3 |
 | `drop_table_with_environment_context` | 3 |
 | `get_function` | 3 |
-| `add_partition_with_environment_context` | 2 |
+| `alter_partitions_req` | 2 |
 | `get_all_tables` | 2 |
 | `get_partitions_by_names_req` | 2 |
+| `alter_database` | 1 |
 | `create_database` | 1 |
 | `create_function` | 1 |
 | `drop_database_req` | 1 |
 | `drop_function` | 1 |
+| `drop_partition_with_environment_context` | 1 |
 | `get_databases` | 1 |
 | `get_functions` | 1 |
 | `get_part_specs_by_filter` | 1 |
