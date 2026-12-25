@@ -8,7 +8,7 @@ A pure-Go client for **Apache Hive Metastore** that speaks to **Hive 2.3, 3.x an
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8.svg)](go.mod)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-> **Status:** `v0.2.0` is the current release; see [CHANGELOG.md](CHANGELOG.md). The API follows the stability policy in [SPEC.md §8](SPEC.md): `v0.x` may still change before `v1.0.0`; every release is verified nightly against real Hive 2.3.9, 3.1.3, 4.0.1 and 4.2.1 metastores.
+> **Status:** `v0.2.0` is the current release; see [CHANGELOG.md](CHANGELOG.md). The API follows the stability policy in [SPEC.md §8](SPEC.md): `v0.x` may still change before `v1.0.0`; every release is verified weekly against real Hive 2.3.9, 3.1.3, 4.0.1 and 4.2.1 metastores.
 
 ## What it does
 
@@ -31,7 +31,7 @@ A pure-Go client for **Apache Hive Metastore** that speaks to **Hive 2.3, 3.x an
 
 ## Verified against
 
-Every push to `main` and a nightly schedule run the [integration matrix](.github/workflows/integration.yml) against real metastores in Docker:
+Every push to `main` and a weekly schedule run the [integration matrix](.github/workflows/integration.yml) against real metastores in Docker:
 
 | Metastore | Transport | Image |
 | :--- | :--- | :--- |

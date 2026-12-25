@@ -42,7 +42,7 @@ golangci-lint run ./...                    # gen/ is excluded in .golangci.yml; 
 go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
 ```
 
-Integration tests build with `-tags integration` and need Docker (`make test-docker`, driven by `HMS_URIS`, `HMS_EXPECT_VERSION`, `HMS_USER`; see `.github/workflows/integration.yml`). The `integration` workflow runs on every push to `main` that touches non-doc files and nightly; report a local `make check` as exactly that, never as "CI green".
+Integration tests build with `-tags integration` and need Docker (`make test-docker`, driven by `HMS_URIS`, `HMS_EXPECT_VERSION`, `HMS_USER`; see `.github/workflows/integration.yml`). The `integration` workflow runs on every push to `main` that touches non-doc files and weekly; report a local `make check` as exactly that, never as "CI green".
 
 ## Go Version
 
